@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-surface-900 text-gray-100 antialiased; }
+  * { @apply border-surface-600; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-surface-400; }
+}
+
+@layer components {
+  /* Skeleton shimmer */
+  .skeleton {
+    @apply bg-surface-700 rounded-lg overflow-hidden relative;
+    background: linear-gradient(90deg, #21262d 25%, #30363d 50%, #21262d 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply bg-surface-800/60 backdrop-blur-sm border border-surface-600/50 rounded-2xl;
+  }
+
+  /* Brand button */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-400 text-white font-display font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-surface-700/60 hover:bg-surface-600 text-gray-300 hover:text-white font-display font-medium
+           px-4 py-2 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  /* Form input */
+  .input-field {
+    @apply w-full bg-surface-700/60 border border-surface-500/60 rounded-xl px-4 py-2.5
+           text-gray-100 placeholder-gray-500 font-body text-sm
+           focus:outline-none focus:border-brand-500/70 focus:ring-1 focus:ring-brand-500/30
+           transition-all duration-200;
+  }
+
+  /* Badge */
+  .badge {
+    @apply text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border;
+  }
+  .badge-easy   { @apply bg-accent-green/10  text-accent-green  border-accent-green/30; }
+  .badge-medium { @apply bg-accent-amber/10  text-accent-amber  border-accent-amber/30; }
+  .badge-hard   { @apply bg-accent-rose/10   text-accent-rose   border-accent-rose/30; }
+
+  /* Tag chip */
+  .tag-chip {
+    @apply text-xs font-mono bg-surface-600/80 text-brand-300 border border-brand-800/40
+           px-2 py-0.5 rounded-md;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-display font-medium
+           text-gray-400 hover:text-white hover:bg-surface-700/60 transition-all duration-150;
+  }
+  .nav-link.active { @apply text-brand-400 bg-brand-500/10 hover:bg-brand-500/15; }
+}
+
+/* Custom toast style */
+.ct-toast {
+  background: #161b22 !important;
+  color: #e6edf3 !important;
+  border: 1px solid #30363d !important;
+  font-family: 'DM Sans', sans-serif !important;
+  border-radius: 12px !important;
+}
